@@ -1,44 +1,35 @@
-# Fluxograma — Trivia Dataverse
-
-## Visão geral
+# Fluxograma
 
 ```mermaid
 flowchart TD
-    A[Usuário acessa a aplicação] --> B{Carregar dados}
-    B -->|Sucesso| C[Renderizar catálogo/lista]
-    B -->|Erro| D[Exibir mensagem de erro]
-    C --> E[Usuário aplica filtro/ordenação]
-    E --> F[Atualizar visualização]
-    F --> G[Usuário seleciona item]
-    G --> H[Exibir detalhes]
-    H --> I[Usuário retorna ao catálogo]
+    A[Usuária abre a página] --> B[Digita o nome]
+    B --> C{Nome preenchido?}
+    C -->|Não| D[Aviso: Ops, digite seu nome]
+    D --> B
+    C -->|Sim| E[Sorteia perguntas e alternativas]
+    E --> F[Mostra a pergunta]
+    F --> G[Marca uma alternativa]
+    G --> H[Mostre a resposta]
+    H --> I{Acertou?}
+    I -->|Sim| J[Soma 1 ponto e avisa]
+    I -->|Não| K[Mostra a resposta certa]
+    J --> L{Há mais perguntas?}
+    K --> L
+    L -->|Sim| F
+    L -->|Não| M[Resultado e ranking]
+    M --> N[Jogar novamente]
+    N --> B
 ```
 
-## Fluxo de dados
+## Onde cada passo acontece
 
-1. A aplicação carrega o dataset de perguntas.
-2. Os dados são transformados em objetos/modelos internos.
-3. A camada de visualização renderiza cards ou lista.
-4. Interações do usuário disparam funções de filtro/ordenação.
-5. O estado da UI é atualizado sem recarregar a página.
-
-## Subfluxos
-
-### Filtro
-
-```mermaid
-flowchart LR
-    A[Input do usuário] --> B[Validar termo]
-    B --> C[Aplicar função de filtro]
-    C --> D[Retornar itens correspondentes]
-    D --> E[Renderizar resultados]
-```
-
-### Detalhe
-
-```mermaid
-flowchart LR
-    A[Clique no item] --> B[Identificar ID]
-    B --> C[Buscar objeto no dataset]
-    C --> D[Exibir modal ou nova página]
-```
+| Passo | Arquivo |
+| --- | --- |
+| Troca de telas | `src/components/Trivia.tsx` |
+| Nome da jogadora | `src/components/Welcome.tsx` |
+| Pergunta e resposta | `src/components/QuestionCard.tsx` |
+| Resultado e ranking | `src/components/Result.tsx` |
+| Regras da partida | `src/lib/game.ts` |
+| Sorteio | `src/lib/shuffle.ts` |
+| Ranking no navegador | `src/lib/ranking.ts` |
+| Perguntas | `src/data/questions.ts` |

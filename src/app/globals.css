@@ -1,0 +1,43 @@
+@import '../styles/grid.css';
+
+:root {
+  --pink: #f27c8d;
+  --pink-dark: #a1525e;
+  --blue: #20a1f1;
+  --blue-dark: #0e639c;
+  --peach: #ffc688;
+  --sand: #dcddd7;
+  --yellow: #fff1b2;
+  --text: #1f1f1f;
+  --light: #f2f2f2;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100svh;
+  font-family: 'Lato', sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle, var(--sand) 15%, var(--peach) 100%) fixed;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--blue-dark);
+  outline-offset: 2px;
+}
+
+[tabindex='-1']:focus {
+  outline: none;
+}

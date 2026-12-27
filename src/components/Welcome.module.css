@@ -1,0 +1,26 @@
+.label {
+  font-size: 1.25rem;
+}
+
+.input {
+  display: block;
+  width: 100%;
+  padding: 5px;
+  margin-top: 8px;
+  font-size: 1.125rem;
+  background: none;
+  border: none;
+  border-bottom: 2px solid var(--peach);
+}
+
+.message {
+  min-height: 1.5em;
+  margin-top: 15px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.message + button {
+  margin-top: 15px;
+}

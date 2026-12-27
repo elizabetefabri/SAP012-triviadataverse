@@ -1,64 +1,98 @@
 # Trivia Dataverse
 
-<p align="left">
-  <img alt="Dataverse" src="https://img.shields.io/badge/Dataverse-351E20?style=for-the-badge">
-  ![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=333333)
-</p>
+Quiz de tecnologia: dez perguntas em ordem sorteada, resposta na hora e ranking no navegador.
 
-## 📘 Sobre
+**No ar:** https://elizabetefabri.github.io/SAP012-triviadataverse/
 
-Jogo de quiz/trivia com perguntas e respostas, contagem de pontos e feedback visual.
+![Tela de uma pergunta respondida, com o aviso da resposta certa](docs/tela.png)
 
-Este projeto faz parte do ecossistema **SAP012 Dataverse**, uma coleção de catálogos e ferramentas interativas construídas durante o bootcamp Laboratória.
+## Sobre
 
-## 🎯 Objetivo
+Fiz a primeira versão no bootcamp da Laboratória, em JavaScript puro. Esta é a versão nova em Next.js, com o mesmo visual.
 
-- Expor dados de perguntas de forma clara e interativa.
-- Permitir filtragem, ordenação e visualização de detalhes.
-- Oferecer uma experiência responsiva e acessível.
-- Servir como base para estudos e evoluções futuras.
+| Antes | Agora |
+| --- | --- |
+| 3 perguntas fixas, na mesma ordem | 10 perguntas, com ordem e alternativas sorteadas |
+| Todas em uma página | Uma por vez, com a resposta na hora |
+| O nome se perdia ao trocar de página | Aparece no resultado e no ranking |
+| Resposta errada sobre o ChatGPT | Corrigida: OpenAI |
+| Texto claro nos botões, difícil de ler | Texto escuro, com contraste AA |
 
-## 🧱 Stack técnica
+## Funcionalidades
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white) ![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=333333)
+- Boas-vindas com o nome de quem joga
+- Dez perguntas, com ordem e alternativas sorteadas
+- Aviso de certo ou errado logo depois da resposta
+- Resultado e ranking guardados no navegador
 
-## ▶️ Como executar
+## Dados
+
+As perguntas estão em `src/data/questions.ts`. O ranking fica só no navegador de quem jogou.
+
+## Tecnologias
+
+Next.js 16, React 19, TypeScript, CSS Modules, Jest, Testing Library, GitHub Actions e GitHub Pages.
+
+## Como rodar
+
+Precisa do Node 22 e do npm.
 
 ```bash
+git clone https://github.com/elizabetefabri/SAP012-triviadataverse.git
+cd SAP012-triviadataverse
 npm install
-npm start
+npm run dev
 ```
 
-## 🔌 Backend / Dados
+Abra http://localhost:3000. Os outros comandos estão em [docs/SETUP.md](docs/SETUP.md).
 
-Dados estáticos. Pode evoluir para API de quizzes.
-
-## 📁 Estrutura sugerida
+## Estrutura
 
 ```txt
 src/
-├── data/            # Dataset de perguntas
-├── components/      # Componentes reutilizáveis
-├── lib/             # Funções utilitárias
-├── styles/          # Estilos globais
-└── index.html       # Ponto de entrada
+├── app/          # páginas, layout e estilos globais
+├── components/   # partes da tela
+├── data/         # dados do projeto
+├── lib/          # regras, sem tela
+└── styles/       # grid padrão
+public/           # imagens
+tests/            # testes das regras e das telas
+docs/             # documentação
 ```
 
-## 🧪 Testes
+## Testes
 
 ```bash
 npm test
+npm run test:coverage   # exige 80% de cobertura
 ```
 
-## 📚 Documentação
+## Publicação
 
-- [SETUP.md](docs/SETUP.md)
-- [FLUXOGRAMA.md](docs/FLUXOGRAMA.md)
-- [PSEUDOCODIGO.md](docs/PSEUDOCODIGO.md)
-- [MELHORIAS.md](docs/MELHORIAS.md)
-- [BACKEND.md](docs/BACKEND.md)
+Cada envio para a `main` passa por lint, tipos, testes e build no GitHub Actions. Se tudo passar, o site é publicado no GitHub Pages.
 
-## 🔗 Links
+## Decisões
 
-- Deploy: _a ser configurado_
-- Portfólio: https://elizabetesousafabri.com.br
+- **Um redutor controla a partida.** Cada ação só vale na fase certa, então não dá para pontuar duas vezes na mesma pergunta.
+- **Ranking no navegador.** Sem login, não há dado pessoal guardado em servidor.
+- **Grid de 6, 10 e 30 colunas**, com conteúdo de até 1440px, igual ao do meu portfólio.
+
+## Documentação
+
+| Documento | Conteúdo |
+| --- | --- |
+| [Arquitetura](docs/ARQUITETURA.md) | Stack, pastas e regras comuns |
+| [Fluxograma](docs/FLUXOGRAMA.md) | A ordem dos passos e o arquivo de cada um |
+| [Pseudocódigo](docs/PSEUDOCODIGO.md) | As regras de cada função |
+| [Critérios](docs/CRITERIOS.md) | O que precisa funcionar |
+| [Backend](docs/BACKEND.md) | De onde vêm os dados |
+| [Como rodar](docs/SETUP.md) | Comandos, variáveis e publicação |
+| [Melhorias](docs/MELHORIAS.md) | Ideias para depois |
+
+## Outros projetos Dataverse
+
+[Text](https://github.com/elizabetefabri/SAP012-textdataverse) · [Coffee](https://github.com/elizabetefabri/SAP012-coffeedataverse) · [Best Movie](https://github.com/elizabetefabri/SAP012-bestmoviedataverse) · [Movie](https://github.com/elizabetefabri/SAP012-moviedataverse) · [Chat](https://github.com/elizabetefabri/SAP012-chatdataverse) · [Burger](https://github.com/elizabetefabri/SAP012-burgerdataverse) · [Burger Mock](https://github.com/elizabetefabri/SAP012-burgermockdataverse)
+
+## Autora
+
+Elizabete Fabri · [Portfólio](https://elizabetesousafabri.com.br) · [LinkedIn](https://www.linkedin.com/in/elizabetefabri)

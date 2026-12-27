@@ -1,0 +1,33 @@
+.main {
+  display: grid;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr));
+  align-content: center;
+  column-gap: var(--grid-gutter);
+  max-width: var(--grid-max);
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 24px var(--grid-margin);
+}
+
+/* Coluna central: 6 de 6, 6 de 10, 14 e depois 10 das 30 colunas */
+.content {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 600px) {
+  .content {
+    grid-column: 3 / span 6;
+  }
+}
+
+@media (min-width: 840px) {
+  .content {
+    grid-column: 9 / span 14;
+  }
+}
+
+@media (min-width: 1200px) {
+  .content {
+    grid-column: 11 / span 10;
+  }
+}

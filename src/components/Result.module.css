@@ -1,0 +1,20 @@
+.score {
+  padding: 10px;
+  font-size: 1.125rem;
+  text-align: center;
+  background: var(--yellow);
+  border-radius: 5px;
+}
+
+.heading {
+  margin: 20px 0 8px;
+  font-size: 1.125rem;
+}
+
+.ranking {
+  padding-left: 1.5rem;
+}
+
+.ranking li {
+  padding: 4px 0;
+}

@@ -1,0 +1,28 @@
+/* Grid padrão dos projetos: 6, 10 ou 30 colunas, com conteúdo de até 1440px */
+:root {
+  --grid-columns: 6;
+  --grid-gutter: 16px;
+  --grid-margin: 16px;
+  --grid-max: 1440px;
+}
+
+@media (min-width: 600px) {
+  :root {
+    --grid-columns: 10;
+  }
+}
+
+@media (min-width: 720px) {
+  :root {
+    --grid-gutter: 24px;
+    --grid-margin: 24px;
+  }
+}
+
+@media (min-width: 840px) {
+  :root {
+    --grid-columns: 30;
+    --grid-gutter: 15px;
+    --grid-margin: 15px;
+  }
+}

@@ -1,66 +1,50 @@
-# Pseudocódigo — Trivia Dataverse
+# Pseudocódigo
 
-## Inicialização
-
-```
-FUNÇÃO iniciarAplicacao()
-  carregarDataset()
-  renderizarCabecalho()
-  renderizarLista()
-  configurarEventos()
-FIM
-```
-
-## Renderizar lista
+## Sorteio
 
 ```
-FUNÇÃO renderizarLista(itens)
-  limparContainer()
-  PARA CADA item EM itens FAÇA
-    card = criarCard(item)
-    adicionarEventoClick(card, item.id)
-    container.adicionar(card)
-  FIM PARA
-FIM
+FUNCAO embaralhar(lista):
+  copiar a lista
+  PARA i do último até o segundo:
+    j = posição sorteada entre 0 e i
+    trocar i com j
+  RETORNAR cópia
 ```
 
-## Filtrar
+É o Fisher-Yates. Ordenar com `Math.random() - 0.5` parece igual, mas favorece algumas ordens.
+
+## Começar
 
 ```
-FUNÇÃO filtrar(itens, termo, criterio)
-  resultado = []
-  PARA CADA item EM itens FAÇA
-    SE item[criterio] CONTÉM termo ENTÃO
-      resultado.adicionar(item)
-    FIM SE
-  FIM PARA
-  RETORNAR ordenar(resultado, criterioOrdenacao)
-FIM
+FUNCAO comecar(nome):
+  SE nome vazio: avisar e parar
+  perguntas = embaralhar(perguntas), cada uma com alternativas embaralhadas
+  pontos = 0
+  mostrar a primeira
 ```
 
-## Ordenar
+## Conferir
 
 ```
-FUNÇÃO ordenar(itens, criterio, direcao)
-  RETORNAR itens.ordenar((a, b) =>
-    SE direcao == 'asc' ENTÃO
-      RETORNAR a[criterio] - b[criterio]
-    SENÃO
-      RETORNAR b[criterio] - a[criterio]
-    FIM SE
-  )
-FIM
+FUNCAO conferir():
+  SE nenhuma marcada OU já conferida: parar
+  SE marcada == certa: pontos += 1
+  mostrar Acertou, ou Errou com a resposta certa
 ```
 
-## Exibir detalhes
+## Avançar
 
 ```
-FUNÇÃO exibirDetalhes(id)
-  item = dataset.encontrar(id)
-  SE item EXISTE ENTÃO
-    renderizarModal(item)
-  SENÃO
-    exibirErro('Item não encontrado')
-  FIM SE
-FIM
+FUNCAO avancar():
+  SE há outra pergunta: mostrar a próxima, sem nada marcado
+  SENAO: guardar no ranking e mostrar o resultado
+```
+
+## Ranking
+
+```
+FUNCAO guardar(resultado):
+  juntar aos anteriores
+  ordenar por pontos; no empate, quem jogou antes fica na frente
+  manter os 5 primeiros
 ```

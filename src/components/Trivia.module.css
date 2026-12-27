@@ -1,0 +1,58 @@
+.logo {
+  display: block;
+  height: auto;
+  margin: 0 auto;
+}
+
+.title {
+  text-align: center;
+  font-size: 2rem;
+}
+
+.card {
+  padding: 20px;
+  margin: 10px 0;
+  overflow-wrap: anywhere;
+  background: #fff;
+  border-radius: 5px;
+  box-shadow: 0 2px 4px rgb(0 0 0 / 30%);
+}
+
+.button {
+  display: block;
+  width: 100%;
+  padding: 10px 20px;
+  margin-top: 20px;
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: center;
+  background: var(--pink);
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.button:hover:enabled {
+  color: var(--light);
+  background: var(--pink-dark);
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.blue {
+  background: var(--blue);
+}
+
+.blue:hover:enabled {
+  background: var(--blue-dark);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

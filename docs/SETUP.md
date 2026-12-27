@@ -1,40 +1,27 @@
-# Setup — Trivia Dataverse
+# Como rodar
 
-## Pré-requisitos
-
-- Node.js >= 16.x (recomendado >= 20.x)
-- npm ou yarn
-- Git
-
-## Instalação
+Precisa do Node 22 e do npm.
 
 ```bash
-git clone https://github.com/elizfab-techlab/SAP012-triviadataverse.git
+git clone https://github.com/elizabetefabri/SAP012-triviadataverse.git
 cd SAP012-triviadataverse
 npm install
+npm run dev
 ```
 
-## Comandos disponíveis
+Abra http://localhost:3000. Não há variáveis de ambiente.
 
-| Comando | Descrição |
-|---------|-----------|
-| `npm start` | Inicia servidor de desenvolvimento |
-| `npm run build` | Gera build de produção |
-| `npm test` | Executa testes unitários |
-| `npm run lint` | Verifica padrões de código |
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | Abre o projeto para desenvolver |
+| `npm run lint` | Confere o padrão do código |
+| `npm run typecheck` | Confere os tipos |
+| `npm test` | Roda os testes |
+| `npm run test:coverage` | Roda os testes e exige 80% de cobertura |
+| `npm run build` e `npm start` | Gera o site na pasta `out` e abre |
 
-## Variáveis de ambiente
+## Publicação
 
-Crie um arquivo `.env` na raiz (nunca commitado) com as variáveis necessárias. Exemplo:
+O arquivo `.github/workflows/ci.yml` confere o projeto e publica no GitHub Pages a cada envio para a `main`. Nas configurações do repositório, em **Settings > Pages**, a origem precisa ser **GitHub Actions**.
 
-```bash
-# .env
-API_KEY=sua_chave_aqui
-API_URL=https://api.exemplo.com
-```
-
-## Convencões
-
-- Código em inglês ou português conforme escopo.
-- Commits descritivos.
-- Branch principal: `main`.
+Endereço: https://elizabetefabri.github.io/SAP012-triviadataverse/
